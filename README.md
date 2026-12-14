@@ -7,7 +7,7 @@ Lean companion to Vasily Stodolsky's *Exact Bilinear Rank of the Weil Form*, [Ze
 | To do this | Start here |
 | --- | --- |
 | Read the mathematical claims | [What the package proves](#what-the-package-proves) and [the exact Weil normalization](docs/EXACT_WEIL_NORMALIZATION.md) |
-| Inspect how the claims were checked | [Paper-to-Lean map](SCOPE.md) and [verification guide](docs/REPRODUCE.md) |
+| Inspect how the claims were checked | [Paper-to-Lean map](SCOPE.md), [verification guide](docs/REPRODUCE.md), and [42 independent proof checks](docs/verification/INDEPENDENT_REPLAY.md) |
 | Apply a theorem | [`import D02Weil`](D02Weil.lean) and [the example](examples/AnyRank.lean) |
 
 ## What the package proves

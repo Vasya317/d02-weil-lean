@@ -1,0 +1,686 @@
+{
+  "schema": "d02-independent-replay-v1",
+  "paper_doi": "10.5281/zenodo.22075464",
+  "source_tag": "v0.1.1",
+  "source_commit": "a99c7aa3bb31f70b5cd6f37d0a93bd624db05f2f",
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "windows_archive_sha256": "4b3640dca9ec9e21a731866ddbd1281c3aa27f50b625f766d4d0c982d7cfe36a",
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "pass",
+  "total": 42,
+  "github_actions": 30,
+  "local_windows": 12,
+  "local_replay_date": "2026-12-14",
+  "visibility_list_sha256": "7ec9d1857ef290f0d33cc211794837b9fb02259a6a17b6dc9016ad6fa85be7bd",
+  "resources": {
+    "aggregate_cpu_cap_percent": 50,
+    "job_commit_limit_mib": 11264,
+    "peak_sampled_working_set_mib": 4907.5
+  },
+  "matrix": [
+    {
+      "theorem": "D02Companion.exact_form_summable",
+      "directory": "theorem-01",
+      "solution": {
+        "bytes": 471025810,
+        "file": "solution.ndjson",
+        "sha256": "deda53fef6c89e1b2166327dffa2ce4daae933c347a83c177b762dd88bcff8c7"
+      },
+      "checkers": {
+        "leanchecker": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118229"
+        },
+        "leanchecker-paranoid": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118229"
+        },
+        "lean4lean": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118229"
+        },
+        "nanoda_bin": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118229"
+        },
+        "con-leche": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118229"
+        },
+        "con-ron": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118229"
+        }
+      }
+    },
+    {
+      "theorem": "D02Companion.explicit_formula",
+      "directory": "theorem-02",
+      "solution": {
+        "bytes": 552618934,
+        "file": "solution.ndjson",
+        "sha256": "b627308e2d5e4cedcbe6b95b0122c1dabdfd7acb79834c73cad45554f3df8909"
+      },
+      "checkers": {
+        "leanchecker": {
+          "status": "pass",
+          "origin": "local-windows",
+          "method": "composed-replay",
+          "binary_sha256": "a8f1b1e960078d4a494cb6bb7a5dac5408a20edef8138e3b2dd13ca4bc0940dd",
+          "parts": {
+            "prefix": {
+              "input_sha256": "d62a7ebb025d2b28b5faf752ef836854d5d1f05eb3609946f6ddedcbe47dce17",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 65.89,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "cut-proof": {
+              "input_sha256": "e7208dafdaa469db31ee82d6c975a6c83ab490fc1ef08309e5e6ed5ea72b477e",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 23.14,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "full-with-cut": {
+              "input_sha256": "c72ecc9367366636052038bc42fbe6fb3c5c27ee62d7693ba94c36ef9bf7e422",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 81.75,
+              "success_output": "Lean default kernel accepts the solution"
+            }
+          }
+        },
+        "leanchecker-paranoid": {
+          "status": "pass",
+          "origin": "local-windows",
+          "method": "composed-replay",
+          "binary_sha256": "47123ab78b5af09179896eb0a7ac48d918fd1fc513248db7fd31f3e6482c88a7",
+          "parts": {
+            "prefix": {
+              "input_sha256": "d62a7ebb025d2b28b5faf752ef836854d5d1f05eb3609946f6ddedcbe47dce17",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 75.27,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "cut-proof": {
+              "input_sha256": "e7208dafdaa469db31ee82d6c975a6c83ab490fc1ef08309e5e6ed5ea72b477e",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 28.16,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "full-with-cut": {
+              "input_sha256": "c72ecc9367366636052038bc42fbe6fb3c5c27ee62d7693ba94c36ef9bf7e422",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 91.78,
+              "success_output": "Lean default kernel accepts the solution"
+            }
+          }
+        },
+        "lean4lean": {
+          "status": "pass",
+          "origin": "local-windows",
+          "method": "composed-replay",
+          "binary_sha256": "f2f9afc661d0ffd993cf0b0e276421952c2d1b8058deb57632939d566dff4391",
+          "parts": {
+            "prefix": {
+              "input_sha256": "d62a7ebb025d2b28b5faf752ef836854d5d1f05eb3609946f6ddedcbe47dce17",
+              "log_sha256": "882040300934cf503584dfef517f0b76e9bf5f20a74db2ac9754531c41ff76ca",
+              "exit_code": 0,
+              "elapsed_seconds": 97.42,
+              "success_output": "checked 59636 declarations"
+            },
+            "cut-proof": {
+              "input_sha256": "e7208dafdaa469db31ee82d6c975a6c83ab490fc1ef08309e5e6ed5ea72b477e",
+              "log_sha256": "fdf99e60dfd4a137f4e5d32e43e2ebb0d8f80519f08f2a463b74c460e27c1a71",
+              "exit_code": 0,
+              "elapsed_seconds": 30.09,
+              "success_output": "checked 59637 declarations"
+            },
+            "full-with-cut": {
+              "input_sha256": "c72ecc9367366636052038bc42fbe6fb3c5c27ee62d7693ba94c36ef9bf7e422",
+              "log_sha256": "9e03574bc1bad40a9a1fae61d5f87bb70c41fcd65f6eac999ec775f23e53a1cf",
+              "exit_code": 0,
+              "elapsed_seconds": 117.95,
+              "success_output": "checked 68790 declarations"
+            }
+          }
+        },
+        "nanoda_bin": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49239064169/job/151480889913",
+          "artifact_sha256": "edccd77102a9fb77d81972658a6691be40fd69224be66d0f162949d8cd8e7cde",
+          "log_sha256": "7aa3c90e37bb73df662def9e1304fc45773c46b0a6ad6cfe9820a3ff68a3801b",
+          "checker_sha256": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+        },
+        "con-leche": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49239064169/job/151480889941",
+          "artifact_sha256": "74fe0b8d45a886e94419b3cca2ebdd2a6038c4e6cf191d0063571e4df02e7ff8",
+          "log_sha256": "0bc0ed4457715a03f8c1dcc7e55820f48aee168f199d666242785794bbfeddfa",
+          "checker_sha256": "8fff3f055d032b66d5262cb6db4fb916328b4931a98634630f7481b1e3449308"
+        },
+        "con-ron": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49239064169/job/151480889728",
+          "artifact_sha256": "61fbd8761cb2499e1f057d98cbacf4ab868ca60d1ee1e1f1435f38342d9d2423",
+          "log_sha256": "5a115b12a6097d0eaff9a833ae42e05c5db029493dbb63032eccf5c047f2908c",
+          "checker_sha256": "e3241d3bb154d40ee92671440497d1a51564dd6f654aa7d01e8812ee04d73ce9"
+        }
+      },
+      "local_replay": {
+        "cut_theorem": "TauCeti.Contour.Cycle.isLocallyConstant_windingNumber",
+        "cut_line": 8464863,
+        "variants": {
+          "100000": {
+            "prefix.ndjson": "d62a7ebb025d2b28b5faf752ef836854d5d1f05eb3609946f6ddedcbe47dce17",
+            "cut-proof.ndjson": "e7208dafdaa469db31ee82d6c975a6c83ab490fc1ef08309e5e6ed5ea72b477e",
+            "full-with-cut.ndjson": "c72ecc9367366636052038bc42fbe6fb3c5c27ee62d7693ba94c36ef9bf7e422"
+          }
+        }
+      }
+    },
+    {
+      "theorem": "D02Companion.archimedean_identity",
+      "directory": "theorem-03",
+      "solution": {
+        "bytes": 395221334,
+        "file": "solution.ndjson",
+        "sha256": "1da5ec45d17587e4b8c039dc67638263c4c3b245985db641669f401a6fc5f4f5"
+      },
+      "checkers": {
+        "leanchecker": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118190"
+        },
+        "leanchecker-paranoid": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118190"
+        },
+        "lean4lean": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118190"
+        },
+        "nanoda_bin": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118190"
+        },
+        "con-leche": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118190"
+        },
+        "con-ron": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118190"
+        }
+      }
+    },
+    {
+      "theorem": "D02Companion.arbitrary_minor",
+      "directory": "theorem-04",
+      "solution": {
+        "bytes": 571681264,
+        "file": "solution.ndjson",
+        "sha256": "427a52625c3e38203075531112817cc4bbf4be491e40ebb180b6cd6e3d962945"
+      },
+      "checkers": {
+        "leanchecker": {
+          "status": "pass",
+          "origin": "local-windows",
+          "method": "composed-replay",
+          "binary_sha256": "a8f1b1e960078d4a494cb6bb7a5dac5408a20edef8138e3b2dd13ca4bc0940dd",
+          "parts": {
+            "prefix": {
+              "input_sha256": "e7acf5862ec180381812e1fd50a3c4fe20ff93e75b14f5825e34dcc1d79d6f60",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 75.83,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "cut-proof": {
+              "input_sha256": "8f1bb4531aa59955448bb94d50ed6d30aa5cd2e33423a7b67edd216b0b24a1cc",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 26.84,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "full-with-cut": {
+              "input_sha256": "512be6c8512fbf13564ad42f061621c624eedebab071427fd2dd0dcf4bb171c4",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 82.77,
+              "success_output": "Lean default kernel accepts the solution"
+            }
+          }
+        },
+        "leanchecker-paranoid": {
+          "status": "pass",
+          "origin": "local-windows",
+          "method": "composed-replay",
+          "binary_sha256": "47123ab78b5af09179896eb0a7ac48d918fd1fc513248db7fd31f3e6482c88a7",
+          "parts": {
+            "prefix": {
+              "input_sha256": "e7acf5862ec180381812e1fd50a3c4fe20ff93e75b14f5825e34dcc1d79d6f60",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 86.0,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "cut-proof": {
+              "input_sha256": "8f1bb4531aa59955448bb94d50ed6d30aa5cd2e33423a7b67edd216b0b24a1cc",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 32.14,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "full-with-cut": {
+              "input_sha256": "512be6c8512fbf13564ad42f061621c624eedebab071427fd2dd0dcf4bb171c4",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 93.0,
+              "success_output": "Lean default kernel accepts the solution"
+            }
+          }
+        },
+        "lean4lean": {
+          "status": "pass",
+          "origin": "local-windows",
+          "method": "composed-replay",
+          "binary_sha256": "f2f9afc661d0ffd993cf0b0e276421952c2d1b8058deb57632939d566dff4391",
+          "parts": {
+            "prefix": {
+              "input_sha256": "e7acf5862ec180381812e1fd50a3c4fe20ff93e75b14f5825e34dcc1d79d6f60",
+              "log_sha256": "dabd6497301a4ecc89b911356088b1c9312936144b58dc277a09cba99031da26",
+              "exit_code": 0,
+              "elapsed_seconds": 113.47,
+              "success_output": "checked 66920 declarations"
+            },
+            "cut-proof": {
+              "input_sha256": "926892ce9f7dbfc426fda7675e8b28ae163fae3676e69f5e6155455425062e94",
+              "log_sha256": "663bf7dfecf0c11689ab0b8b54b4aca1b65ec4af153986305a8ab992f745849f",
+              "exit_code": 0,
+              "elapsed_seconds": 30.8,
+              "success_output": "checked 66921 declarations"
+            },
+            "full-with-cut": {
+              "input_sha256": "512be6c8512fbf13564ad42f061621c624eedebab071427fd2dd0dcf4bb171c4",
+              "log_sha256": "0818b5347c3b357c4448e3cafb53293da0042bdaf7c2da5c7b4ba3da590384be",
+              "exit_code": 0,
+              "elapsed_seconds": 125.08,
+              "success_output": "checked 70540 declarations"
+            }
+          }
+        },
+        "nanoda_bin": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49239064169/job/151480890023",
+          "artifact_sha256": "a673a52eaf53429aaba54a2b1fff8e0f88dc793161af5a5b6481dbfb72ae70f8",
+          "log_sha256": "0c24c8d81fa5c9945c5f1e03eab2dca06cd2eb25fe4ac98f4e5452b0ffa308f7",
+          "checker_sha256": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+        },
+        "con-leche": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49239064169/job/151480889900",
+          "artifact_sha256": "435844f6c7375c30eef2dd7f8f2c5c1231243259a652ad368ef21f851e629bd7",
+          "log_sha256": "3f4af7227077ebb53c38176c16bb755cbb34cba7b4b5b17c33b98860dd5ecc7d",
+          "checker_sha256": "8fff3f055d032b66d5262cb6db4fb916328b4931a98634630f7481b1e3449308"
+        },
+        "con-ron": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49239064169/job/151480889739",
+          "artifact_sha256": "e85f737f6d564baefe4ea5b9ef2c8f22c2b547d60dd9aeb666899d5b17793307",
+          "log_sha256": "b154c6a420b0a51636a7961f72a9c037832e841ba20d8161e19a4e503d5f9767",
+          "checker_sha256": "e3241d3bb154d40ee92671440497d1a51564dd6f654aa7d01e8812ee04d73ce9"
+        }
+      },
+      "local_replay": {
+        "cut_theorem": "TauCeti.Contour.Cycle.isLocallyConstant_windingNumber",
+        "cut_line": 9768817,
+        "variants": {
+          "1": {
+            "prefix.ndjson": "e7acf5862ec180381812e1fd50a3c4fe20ff93e75b14f5825e34dcc1d79d6f60",
+            "cut-proof.ndjson": "8f1bb4531aa59955448bb94d50ed6d30aa5cd2e33423a7b67edd216b0b24a1cc",
+            "full-with-cut.ndjson": "512be6c8512fbf13564ad42f061621c624eedebab071427fd2dd0dcf4bb171c4"
+          },
+          "100000": {
+            "prefix.ndjson": "e7acf5862ec180381812e1fd50a3c4fe20ff93e75b14f5825e34dcc1d79d6f60",
+            "cut-proof.ndjson": "926892ce9f7dbfc426fda7675e8b28ae163fae3676e69f5e6155455425062e94",
+            "full-with-cut.ndjson": "512be6c8512fbf13564ad42f061621c624eedebab071427fd2dd0dcf4bb171c4"
+          }
+        }
+      }
+    },
+    {
+      "theorem": "D02Companion.infinite_rank",
+      "directory": "theorem-05",
+      "solution": {
+        "bytes": 571601645,
+        "file": "solution.ndjson",
+        "sha256": "f9f10fbd38c9ff86eb8f355c35f519686df479c07e1abe510d5a332a61fe7e2f"
+      },
+      "checkers": {
+        "leanchecker": {
+          "status": "pass",
+          "origin": "local-windows",
+          "method": "composed-replay",
+          "binary_sha256": "a8f1b1e960078d4a494cb6bb7a5dac5408a20edef8138e3b2dd13ca4bc0940dd",
+          "parts": {
+            "prefix": {
+              "input_sha256": "9b72452145d1f6d7c065e95632abcc5879d1852b1f029ccfa819faddac201077",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 78.22,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "cut-proof": {
+              "input_sha256": "31f6a9bf8cf6ff6f568f64698be16697c6f57e7c25fdcfe02fe6a05a7190d430",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 26.44,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "full-with-cut": {
+              "input_sha256": "9185a499b1d4d9cbbc46388b90a856728d0b97c1f9e7519bfe2adf4fb365e652",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 85.38,
+              "success_output": "Lean default kernel accepts the solution"
+            }
+          }
+        },
+        "leanchecker-paranoid": {
+          "status": "pass",
+          "origin": "local-windows",
+          "method": "composed-replay",
+          "binary_sha256": "47123ab78b5af09179896eb0a7ac48d918fd1fc513248db7fd31f3e6482c88a7",
+          "parts": {
+            "prefix": {
+              "input_sha256": "9b72452145d1f6d7c065e95632abcc5879d1852b1f029ccfa819faddac201077",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 89.16,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "cut-proof": {
+              "input_sha256": "31f6a9bf8cf6ff6f568f64698be16697c6f57e7c25fdcfe02fe6a05a7190d430",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 32.25,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "full-with-cut": {
+              "input_sha256": "9185a499b1d4d9cbbc46388b90a856728d0b97c1f9e7519bfe2adf4fb365e652",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 98.69,
+              "success_output": "Lean default kernel accepts the solution"
+            }
+          }
+        },
+        "lean4lean": {
+          "status": "pass",
+          "origin": "local-windows",
+          "method": "composed-replay",
+          "binary_sha256": "f2f9afc661d0ffd993cf0b0e276421952c2d1b8058deb57632939d566dff4391",
+          "parts": {
+            "prefix": {
+              "input_sha256": "9b72452145d1f6d7c065e95632abcc5879d1852b1f029ccfa819faddac201077",
+              "log_sha256": "7371817f9bf2ad9531d9988f3fa1c9717cf0bb3e9d0a2ad99eb5759715c76d58",
+              "exit_code": 0,
+              "elapsed_seconds": 119.25,
+              "success_output": "checked 66965 declarations"
+            },
+            "cut-proof": {
+              "input_sha256": "31f6a9bf8cf6ff6f568f64698be16697c6f57e7c25fdcfe02fe6a05a7190d430",
+              "log_sha256": "d9e13f0a791f1e8d93bdcdf71fec0c8d3eb2240709dd5c3d753e9d1416222314",
+              "exit_code": 0,
+              "elapsed_seconds": 34.31,
+              "success_output": "checked 66966 declarations"
+            },
+            "full-with-cut": {
+              "input_sha256": "9185a499b1d4d9cbbc46388b90a856728d0b97c1f9e7519bfe2adf4fb365e652",
+              "log_sha256": "c2cea522598b0e609331a62bd900e6f80cf31788d26270505d1fb70abe399885",
+              "exit_code": 0,
+              "elapsed_seconds": 126.19,
+              "success_output": "checked 70585 declarations"
+            }
+          }
+        },
+        "nanoda_bin": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49240240776/job/151499030092",
+          "artifact_sha256": "b26f289e86332c5208e8c452744592cce529e9f31d8ae1e01a2df148ff60f208",
+          "log_sha256": "c1887daa30e0ce84d3e91c524d1c73f1ba14b8857fca205410511d435f44efd8",
+          "checker_sha256": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+        },
+        "con-leche": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49240240776/job/151499030025",
+          "artifact_sha256": "6d75c0d1a6044ba4a72c632c2e4a5c8ba92651d4660afb62c48c8dd04c4f8cea",
+          "log_sha256": "1d3553cc9ad614417d09af4137a7d44f883ec42bdb19a5075b43b41a4cfd6c00",
+          "checker_sha256": "8fff3f055d032b66d5262cb6db4fb916328b4931a98634630f7481b1e3449308"
+        },
+        "con-ron": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49240240776/job/151499030058",
+          "artifact_sha256": "76ef6170352e675563c86f100076104666364bb453fc3a31c44f74c156bdf693",
+          "log_sha256": "8644d4c7ab89d2a6d63beef6afcf9649830690b7c9f4bf81989145652d934292",
+          "checker_sha256": "e3241d3bb154d40ee92671440497d1a51564dd6f654aa7d01e8812ee04d73ce9"
+        }
+      },
+      "local_replay": {
+        "cut_theorem": "TauCeti.Contour.Cycle.isLocallyConstant_windingNumber",
+        "cut_line": 9775599,
+        "variants": {
+          "100000": {
+            "prefix.ndjson": "9b72452145d1f6d7c065e95632abcc5879d1852b1f029ccfa819faddac201077",
+            "cut-proof.ndjson": "31f6a9bf8cf6ff6f568f64698be16697c6f57e7c25fdcfe02fe6a05a7190d430",
+            "full-with-cut.ndjson": "9185a499b1d4d9cbbc46388b90a856728d0b97c1f9e7519bfe2adf4fb365e652"
+          }
+        }
+      }
+    },
+    {
+      "theorem": "D02Companion.correction_classification",
+      "directory": "theorem-06",
+      "solution": {
+        "bytes": 374244032,
+        "file": "solution.ndjson",
+        "sha256": "9320aac1a07fb012fe5378b7f92100c27884f19c501fd2a1f6a64e78a9d7cfda"
+      },
+      "checkers": {
+        "leanchecker": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118216"
+        },
+        "leanchecker-paranoid": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118216"
+        },
+        "lean4lean": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118216"
+        },
+        "nanoda_bin": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118216"
+        },
+        "con-leche": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118216"
+        },
+        "con-ron": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49222901499/job/151441118216"
+        }
+      }
+    },
+    {
+      "theorem": "D02Companion.finite_codimension_obstruction",
+      "directory": "theorem-07",
+      "solution": {
+        "bytes": 577604741,
+        "file": "solution.ndjson",
+        "sha256": "d826ea2fd7696e9f20691a0a5e7d5037bacce5584ced564da6f2b3753287d863"
+      },
+      "checkers": {
+        "leanchecker": {
+          "status": "pass",
+          "origin": "local-windows",
+          "method": "composed-replay",
+          "binary_sha256": "a8f1b1e960078d4a494cb6bb7a5dac5408a20edef8138e3b2dd13ca4bc0940dd",
+          "parts": {
+            "prefix": {
+              "input_sha256": "300db8f2668e58b99d725330b976dec4dd40adb4a82576aea66b820008ff7940",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 77.97,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "cut-proof": {
+              "input_sha256": "aac391f0a72122a021e684a19ab4620fc2b6512fb6c57c1b5723afba7e42f115",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 26.52,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "full-with-cut": {
+              "input_sha256": "48f3733905bc3aee3a022e2a9c6bd886f9c9c662003beae0027e2d8ed1c35fb8",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 84.98,
+              "success_output": "Lean default kernel accepts the solution"
+            }
+          }
+        },
+        "leanchecker-paranoid": {
+          "status": "pass",
+          "origin": "local-windows",
+          "method": "composed-replay",
+          "binary_sha256": "47123ab78b5af09179896eb0a7ac48d918fd1fc513248db7fd31f3e6482c88a7",
+          "parts": {
+            "prefix": {
+              "input_sha256": "300db8f2668e58b99d725330b976dec4dd40adb4a82576aea66b820008ff7940",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 89.78,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "cut-proof": {
+              "input_sha256": "aac391f0a72122a021e684a19ab4620fc2b6512fb6c57c1b5723afba7e42f115",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 32.47,
+              "success_output": "Lean default kernel accepts the solution"
+            },
+            "full-with-cut": {
+              "input_sha256": "48f3733905bc3aee3a022e2a9c6bd886f9c9c662003beae0027e2d8ed1c35fb8",
+              "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+              "exit_code": 0,
+              "elapsed_seconds": 96.2,
+              "success_output": "Lean default kernel accepts the solution"
+            }
+          }
+        },
+        "lean4lean": {
+          "status": "pass",
+          "origin": "local-windows",
+          "method": "composed-replay",
+          "binary_sha256": "f2f9afc661d0ffd993cf0b0e276421952c2d1b8058deb57632939d566dff4391",
+          "parts": {
+            "prefix": {
+              "input_sha256": "300db8f2668e58b99d725330b976dec4dd40adb4a82576aea66b820008ff7940",
+              "log_sha256": "4dffee66db0b689d2a07e88a70c082330bf7e093459121ee15c758054effc8fd",
+              "exit_code": 0,
+              "elapsed_seconds": 119.3,
+              "success_output": "checked 67425 declarations"
+            },
+            "cut-proof": {
+              "input_sha256": "aac391f0a72122a021e684a19ab4620fc2b6512fb6c57c1b5723afba7e42f115",
+              "log_sha256": "4d5f9974f8f6d0a03f3bf00c13803e644d720a4abf7041a5a7676db32702eb02",
+              "exit_code": 0,
+              "elapsed_seconds": 35.2,
+              "success_output": "checked 67426 declarations"
+            },
+            "full-with-cut": {
+              "input_sha256": "48f3733905bc3aee3a022e2a9c6bd886f9c9c662003beae0027e2d8ed1c35fb8",
+              "log_sha256": "a69636aebbfe449fc379abab98275e30941dafcf94b9125b1c95fc114436abe4",
+              "exit_code": 0,
+              "elapsed_seconds": 127.22,
+              "success_output": "checked 71046 declarations"
+            }
+          }
+        },
+        "nanoda_bin": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49240240776/job/151499030055",
+          "artifact_sha256": "b87978d9ae7955fcd26d8b07d0bcb1b080e97e820c0edcf91d99924b56d8adab",
+          "log_sha256": "1e3f194aadc52454008bb9049b99703de8df998b1c9dc13d673d056257b62f30",
+          "checker_sha256": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+        },
+        "con-leche": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49240240776/job/151499030121",
+          "artifact_sha256": "ed7f541ff1d601cb6b9cac3a32832c6d4e7c3530ab551a8d98fae010834f6446",
+          "log_sha256": "73f7e38155e142898561ce714f8f8c0d68c2cb37fd5a0e27cf00dd1662ba4f76",
+          "checker_sha256": "8fff3f055d032b66d5262cb6db4fb916328b4931a98634630f7481b1e3449308"
+        },
+        "con-ron": {
+          "status": "pass",
+          "origin": "github-actions",
+          "job": "https://github.com/Vasya317/d02-weil-lean/actions/runs/49240240776/job/151499030054",
+          "artifact_sha256": "873f698f40dd59447adbed686a1586ccb918dd7d231ad406eb5d3d742df1b409",
+          "log_sha256": "5c43c7317e0a2b07d530fe922f160b88510abaf4eeea2e5bdab72ee01af67aa0",
+          "checker_sha256": "e3241d3bb154d40ee92671440497d1a51564dd6f654aa7d01e8812ee04d73ce9"
+        }
+      },
+      "local_replay": {
+        "cut_theorem": "TauCeti.Contour.Cycle.isLocallyConstant_windingNumber",
+        "cut_line": 9874995,
+        "variants": {
+          "100000": {
+            "prefix.ndjson": "300db8f2668e58b99d725330b976dec4dd40adb4a82576aea66b820008ff7940",
+            "cut-proof.ndjson": "aac391f0a72122a021e684a19ab4620fc2b6512fb6c57c1b5723afba7e42f115",
+            "full-with-cut.ndjson": "48f3733905bc3aee3a022e2a9c6bd886f9c9c662003beae0027e2d8ed1c35fb8"
+          }
+        }
+      }
+    }
+  ]
+}
