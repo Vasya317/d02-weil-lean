@@ -6,7 +6,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from bounded_replay_audit import check_parts, positive_log, require
+from bounded_replay_audit import check_parts, matches_success_output, require
 from bounded_replay_inputs import digest, prepare
 from bounded_replay_worker import run_one
 
@@ -44,14 +44,25 @@ def reproduce(row, args, hidden):
         for part in PARTS:
             path = inputs[proof["parts"][part]["input_sha256"]]
             require(path.name == f"{part}.ndjson", f"Wrong input part for {checker}")
-            cases.append((binary, path))
+            cases.append((binary, path, proof))
     require(len(cases) == 9, "Incomplete three-checker replay for a theorem")
     with ThreadPoolExecutor(max_workers=3) as pool:
-        pending = [pool.submit(run_one, binary, path, output, 420) for binary, path in cases]
-        for (binary, path), future in zip(cases, pending):
+        pending = [pool.submit(run_one, binary, path, output, 420) for binary, path, _ in cases]
+        for (binary, path, proof), future in zip(cases, pending):
+            part = proof["parts"][path.stem]
             log = output / f"{binary.stem}-{path.stem}.log"
-            require(future.result() == 0 and positive_log(binary.stem, log.read_bytes()),
-                    f"{binary.stem} did not accept {row['theorem']} {path.name}")
+            status = future.result()
+            receipt = json.loads(log.with_suffix(".json").read_bytes())
+            captured = log.read_bytes()
+            require(
+                status == receipt["exit_code"] == part["exit_code"] == 0
+                and receipt["checker"] == binary.stem
+                and receipt["checker_sha256"] == proof["binary_sha256"]
+                and receipt["input_sha256"] == part["input_sha256"]
+                and receipt["log_sha256"] == sha256(captured).hexdigest()
+                and matches_success_output(captured, part["success_output"]),
+                f"{binary.stem} replay differed from the receipt for {row['theorem']} {path.name}",
+            )
     print(f"PASS all three checkers for {row['theorem']}", flush=True)
 
 
