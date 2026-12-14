@@ -1,6 +1,6 @@
 # Independent proof replay for D02
 
-**42 of 42 checks passed** across seven theorem exports and six checkers. This evidence is bound to the Lean companion [v0.1.1 release](https://github.com/Vasya317/d02-weil-lean/releases/tag/v0.1.1), commit `a99c7aa3bb31f70b5cd6f37d0a93bd624db05f2f), for the paper [Exact Bilinear Rank of the Weil Form, v0.2.0](https://doi.org/10.5281/zenodo.22075464). The [machine-readable receipt](independent-replay.json) gives the source export digests, checker results, and available evidence for each cell.
+**42 of 42 checks passed** across seven theorem exports and six checkers. This evidence is bound to the Lean companion [v0.1.1 release](https://github.com/Vasya317/d02-weil-lean/releases/tag/v0.1.1) at commit `a99c7aa3bb31f70b5cd6f37d0a93bd624db05f2f` for the paper [Exact Bilinear Rank of the Weil Form, v0.2.0](https://doi.org/10.5281/zenodo.22075464). The [machine-readable receipt](independent-replay.json) gives the source export digests, checker results, and available evidence for each cell.
 
 | Theorem in `D02Companion` | `leanchecker` | `leanchecker-paranoid` | `lean4lean` | Nanoda | con-leche | con-ron |
 | --- | --- | --- | --- | --- | --- | --- |
