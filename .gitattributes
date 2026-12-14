@@ -1,0 +1,7 @@
+# The checked proof bundle binds these exact bytes across operating systems.
+lean-toolchain -text
+lake-manifest.json -text
+Challenge.lean -text
+Solution.lean -text
+comparator.json -text
+tools/audited-definitions.json -text

@@ -1,0 +1,9 @@
+{
+  "bytes": 686003210,
+  "file": "lean-4.37.0-rc1-windows.tar.zst",
+  "published_digest": "https://github.com/leanprover/lean4/releases/expanded_assets/v4.37.0-rc1",
+  "schema": "lean-companion-toolchain-pin-v1",
+  "sha256": "4b3640dca9ec9e21a731866ddbd1281c3aa27f50b625f766d4d0c982d7cfe36a",
+  "toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "upstream": "https://github.com/leanprover/lean4/releases/download/v4.37.0-rc1/lean-4.37.0-rc1-windows.tar.zst"
+}

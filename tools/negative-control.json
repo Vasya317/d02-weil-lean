@@ -1,0 +1,5 @@
+{
+  "theorem": "D02Companion.explicit_formula",
+  "original": "+ archFrequency F := by",
+  "mutated": "+ 2 * archFrequency F := by"
+}

@@ -1,0 +1,14 @@
+[
+  "D02Weil.weilSummand_summable",
+  "D02Weil.exactWeilForm_symmetric",
+  "D02Weil.weil_explicit_formula",
+  "D02Weil.archFrequency_eq_archSpace",
+  "D02Weil.effective_minor_det_ne_zero",
+  "D02Weil.exactWeil_has_crossGram_minor",
+  "D02Weil.exactWeil_infinite_rank",
+  "D02Weil.maximal_selfDomain_iff_preimage",
+  "D02Weil.maximal_selfDomain_codim",
+  "D02Weil.maximal_selfDomain_unique_iff",
+  "D02Weil.exactWeil_maximal_selfDomain_infinite_rank",
+  "D02Weil.exactWeil_finiteCodim_no_go"
+]

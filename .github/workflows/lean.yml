@@ -1,0 +1,139 @@
+name: Lean proof checks
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  public-language:
+    name: Check public language
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: python3 -B tools/check_public_english.py
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: "6"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "true"
+      - run: lake --quiet --fail-fast build D02Weil
+      - run: lake env lean --trust=0 -DwarningAsError=true examples/AnyRank.lean
+
+  public-reader:
+    if: github.event_name == 'workflow_dispatch' && github.ref_type == 'tag'
+    name: Apply the released library from a separate Lake project
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      LEAN_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+      - name: Verify all files downloaded from the exact release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/companion/assets"
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --pattern '*' --dir "$RUNNER_TEMP/companion/assets"
+          python -B tools/verify_release_assets.py "$RUNNER_TEMP/companion/assets" \
+            2>&1 | tee "$RUNNER_TEMP/companion/asset-verification.log"
+          python -B tools/check_public_english.py \
+            --source-archive "$RUNNER_TEMP/companion/assets/d02-weil-lean-source-$GITHUB_REF_NAME.zip"
+          python -B tools/replay_bundle.py "$RUNNER_TEMP/companion/assets/d02-comparator-exports.zip" \
+            2>&1 | tee -a "$RUNNER_TEMP/companion/asset-verification.log"
+      - name: Build a fresh Git consumer at the checked-out release commit
+        shell: bash
+        run: |
+          revision="$(git rev-parse HEAD)"
+          echo "$revision" > "$RUNNER_TEMP/companion/commit.txt"
+          python -B tools/check_git_consumer.py "$RUNNER_TEMP/consumer" \
+            --source "https://github.com/$GITHUB_REPOSITORY.git" --revision "$revision" \
+            2>&1 | tee "$RUNNER_TEMP/companion/consumer.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: d02-public-reader-evidence
+          path: |
+            ${{ runner.temp }}/companion/commit.txt
+            ${{ runner.temp }}/companion/*.log
+            ${{ runner.temp }}/consumer/lake-manifest.json
+            ${{ runner.temp }}/consumer/consumer-receipt.json
+
+  comparator:
+    if: github.event_name == 'workflow_dispatch' && github.ref_type == 'tag'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    env:
+      LEAN_NUM_THREADS: "6"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "true"
+      - name: Install and verify the sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          bwrap --unshare-all --ro-bind / / /usr/bin/true
+      - run: lake --quiet --fail-fast build +Challenge +Solution
+      - run: lake env python -B tools/export_proofs.py .build/exports
+      - name: Compare and replay one fixed theorem export at a time
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'd02-comparator-exports.zip' --dir .build
+          lake env python -B tools/prepare_replay_batches.py \
+            .build/d02-comparator-exports.zip .build/paranoid --replay sandbox
+      - name: Compare the shared definitions and axiom dependencies
+        shell: bash
+        run: |
+          lean --load-dynlib="$(lean --print-prefix)/lib/lean/libLake_shared.so" \
+            --run tools/CompareProofExports.lean comparator.json tools/audited-definitions.json \
+            .build/exports/challenge.ndjson .build/exports/solution.ndjson | tee .build/definition-comparison.log
+      - name: Check that the altered statement is rejected
+        run: lake env python -B tools/check_negative_control.py .build/exports/solution.ndjson .build/negative
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: proof-check-receipts
+          include-hidden-files: true
+          path: |
+            .build/exports/exports.json
+            .build/paranoid/batches.json
+            .build/paranoid/replay.json
+            .build/paranoid/theorem-*/replay.log
+            .build/definition-comparison.log
+            .build/negative/comparison.log
+            .build/negative/negative-control.json

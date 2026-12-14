@@ -1,0 +1,34 @@
+{
+  "bundle": {
+    "bytes": 179712679,
+    "sha256": "0497395e2b472f71f34bcf80d28ad320079f2e5907b63148470ea83695ef7ec0"
+  },
+  "inputs_sha256": {
+    "Challenge.lean": "8f01cbaefe240b62721acd31265a51c7f2627cb05f6b1f878373d89b062f410f",
+    "Solution.lean": "010f888b9f7ab7f6a4c7d4575db23cc024ed58f855f00df5517db899e6aa5f97",
+    "comparator.json": "2d62e9d4066bd45cc95d992b6cf74f0d243e5a5e3621001eb29874c7fba7aa5f",
+    "lake-manifest.json": "358d0e4ab35fcac2d6220f4c136863f64bac69afb38f8b8086ddab62ad9f2b68",
+    "lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
+    "tools/audited-definitions.json": "0edbcddf7ee029362f012497d4a059b2597c10c3b51b88f07234862c950fdbd4"
+  },
+  "manifest": {
+    "audited_definitions_sha256": "0edbcddf7ee029362f012497d4a059b2597c10c3b51b88f07234862c950fdbd4",
+    "comparator_sha256": "2d62e9d4066bd45cc95d992b6cf74f0d243e5a5e3621001eb29874c7fba7aa5f",
+    "exports": {
+      "challenge": {
+        "bytes": 471996858,
+        "file": "challenge.ndjson",
+        "sha256": "4a450dc19fdd724da89df720e05cb0c9ba527fc77853ba3a78438ec016078f21"
+      },
+      "solution": {
+        "bytes": 632852412,
+        "file": "solution.ndjson",
+        "sha256": "43238aeb5eacf33079e5d443dae81b1c83a87566a5e4b3f345575fdcb9289e21"
+      }
+    },
+    "lock_sha256": "358d0e4ab35fcac2d6220f4c136863f64bac69afb38f8b8086ddab62ad9f2b68",
+    "schema": "lean-companion-proof-exports-v1",
+    "toolchain": "leanprover/lean4:v4.37.0-rc1"
+  },
+  "schema": "lean-companion-fixed-proof-exports-v1"
+}

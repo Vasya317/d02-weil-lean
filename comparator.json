@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "D02Companion.exact_form_summable",
+    "D02Companion.explicit_formula",
+    "D02Companion.archimedean_identity",
+    "D02Companion.arbitrary_minor",
+    "D02Companion.infinite_rank",
+    "D02Companion.correction_classification",
+    "D02Companion.finite_codimension_obstruction"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

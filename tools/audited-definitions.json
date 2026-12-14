@@ -1,0 +1,19 @@
+[
+  "D02Weil.WeilTest",
+  "D02Weil.weilLaplaceComplex",
+  "D02Weil.weilLaplace",
+  "D02Weil.weilFourier",
+  "D02Weil.archLine",
+  "D02Weil.archFrequency",
+  "D02Weil.archKernel",
+  "D02Weil.archSpace",
+  "D02Weil.weilSummand",
+  "D02Weil.exactWeilValue",
+  "D02Weil.exactWeilForm",
+  "D02Weil.primeTerm",
+  "D02Weil.bilinRank",
+  "D02Weil.crossGram",
+  "D02Weil.IsSelfDomain",
+  "D02Weil.IsMaximalSubspace",
+  "TauCeti.LFunctions.zetaZeroMult"
+]
