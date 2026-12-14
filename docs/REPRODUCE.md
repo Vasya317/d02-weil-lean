@@ -19,7 +19,7 @@ lake --fail-fast build D02Weil
 lake env lean --trust=0 -DwarningAsError=true examples/AnyRank.lean
 ```
 
-The example imports `D02Weil`, obtains a nondingular minor and uses it to give an explicit lower bound on the rank.
+The example imports `D02Weil`, obtains a nonsingular minor and uses it to give an explicit lower bound on the rank.
 
 For a separate Lake project, check out the desired companion revision from a Git source and use its full commit hash:
 
@@ -40,6 +40,8 @@ python -B verify.py --jobs 6
 The verifier checks the Lean version and the Git revision of each materialized dependency. It builds the mathematical modules with `--trust=0`, checks the axiom dependencies of the local declarations and runs `LeanChecker.replayFromImports` for each library module. Only `propext`, `Classical.choice` and `Quot.sound` are accepted. Use `--lean-bin` for a pinned Lean distribution outside `PATH`, or `--git` for a specific Git executable.
 
 ## Export and compare the selected statements
+
+For the bounded Windows replay of the final 12 reported checks, see the [proof replay matrix](verification/INDEPENDENT_REPLAY.md#repeat-the-12-local-checks).
 
 ```sh
 lake --fail-fast build +Challenge +Solution

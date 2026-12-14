@@ -1,14 +1,14 @@
 # D02 Lean 4 coverage map
 
 This map uses the published D02 v0.2.0, Zenodo DOI `10.5281/zenodo.22075464`.
-The TeX source is `exact_weil_rank.tex` in `output/releases/exact_weil_rank_v0.2.0_public.zip`.
+The TeX source is `exact_weil_rank.tex` in the published archive `exact_weil_rank_v0.2.0_public.zip`.
 
 - The TeX SHA-256 is `4907F330F3FC2374E719AE2518959E858B4A01AA4498B246FEAD7AA0B03C7260`.
 - The ZIP SHA-256 is `EE8AF9714544FFB6E2F289D68D50AC969D695C6CDB5456579090445218997DC9`.
 
 **All 40 blocks (100%) verified.** All 23 D02 modules were built with pinned Lean 4.37.0-rc1 and replayed by the Lean kernel.
 
-At the initial handoff, blocks 12, 13, 15, and 20 were complete (4 of 40, or 10%). The numbers identify mathematical blocks in the manuscript. The declarations in the table are in namespace `D02Weil`.
+The numbers identify mathematical blocks in the manuscript. The declarations in the table are in namespace `D02Weil`.
 
 | Block | Manuscript reference | Lean modules and declarations |
 | --- | --- | --- |

@@ -1,7 +1,6 @@
 """Verify that each accepted replay uses the whole original proof with no open cuts."""
 
 import json
-import re
 
 
 ORIGINAL_AXIOMS = {"Classical.choice", "propext", "Quot.sound"}
@@ -79,7 +78,5 @@ def check_parts(source_path, folder, split):
     require(axioms == ORIGINAL_AXIOMS, "Original axiom set differs")
 
 
-def positive_log(checker, log):
-    if checker == "lean4lean":
-        return re.search(rb"(?m)^checked [1-9][0-9]* declarations\r?$", log) is not None
-    return b"Lean default kernel accepts the solution" in log
+def matches_success_output(log, expected_line):
+    return log.splitlines() == [expected_line.encode("utf-8")]
